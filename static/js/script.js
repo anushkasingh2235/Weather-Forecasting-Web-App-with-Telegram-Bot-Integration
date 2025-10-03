@@ -1,16 +1,3 @@
-const API_KEY = process.env.API_KEY; // You should replace this with your own API key
-
-// Theme Toggle
-const themeToggle = document.getElementById('themeToggle');
-let isDark = false;
-
-themeToggle.addEventListener('click', () => {
-    isDark = !isDark;
-    document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
-});
-
-// Weather Icons (SVG)
 const weatherIcons = {
     Clear: `<svg viewBox="0 0 100 100" fill="currentColor">
         <circle cx="50" cy="50" r="20"/>
@@ -29,6 +16,16 @@ const weatherIcons = {
         <line x1="70" y1="80" x2="65" y2="90" stroke="currentColor" stroke-width="2"/>
     </svg>`
 };
+
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+let isDark = false;
+
+themeToggle.addEventListener('click', () => {
+    isDark = !isDark;
+    document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    themeToggle.textContent = isDark ? '☀️' : '🌙';
+});
 
 async function getWeather() {
     const cityInput = document.getElementById('cityInput');
